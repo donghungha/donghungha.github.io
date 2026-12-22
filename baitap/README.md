@@ -7,7 +7,7 @@
 # Bài tập 
 
 <img src="./images/lab9_4.png" alt="Bài tập" style="width: 100%; height: auto;">
-
+<div style="margin: auto;">
  <a
     id="cy-effective-orcid-url"
     class="underline"
@@ -23,3 +23,4 @@
 </a>
     <br>
 <img src="./orcid.png" style="width: 150px;">
+</div>div
