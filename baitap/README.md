@@ -6,7 +6,7 @@
 
 # Bài tập 
 
-<img src="./images/lab9_4.png" alt="Bài tập" style="width: 100%; height: auto;" />
+<img src="./images/lab9_4.png" alt="Bài tập" style="width: 100%; height: auto;">
 
  <a
     id="cy-effective-orcid-url"
@@ -21,3 +21,4 @@
         alt="ORCID iD icon"/>
       https://orcid.org/0009-0005-3181-3711
     </a>
+<img src="./orcid.png">
