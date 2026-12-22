@@ -6,7 +6,6 @@
 
 # Bài tập 
 
-<!--
 <img src="./images/python.png" alt="Bài tập" style="width: 100%; height: auto;" />
--->
+
 
