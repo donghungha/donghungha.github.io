@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>lab9_4.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="kỹ-năng-xử-lý-dữ-liệu-kiểu-dictionary">KỸ NĂNG XỬ LÝ DỮ LIỆU KIỂU DICTIONARY</h1>
+<h2 id="bài-tập-4">Bài tập 4:</h2>
+<p>Một lớp học có nhiều học sinh. Mỗi học sinh có mã học sinh, họ tên và điểm của các môn học.<br>
+Sử dụng Dictionary lồng nhau để lưu trữ dữ liệu.<br></p>
+<p><strong>Giả sử ta có:</strong></p>
+<pre class="hljs"><code><div>lophoc = {
+    <span class="hljs-string">&quot;HS01&quot;</span>: {
+        <span class="hljs-string">&quot;hoten&quot;</span>: <span class="hljs-string">&quot;Nguyen An&quot;</span>,
+        <span class="hljs-string">&quot;Toan&quot;</span>: <span class="hljs-number">9</span>,
+        <span class="hljs-string">&quot;Van&quot;</span>: <span class="hljs-number">8</span>,
+        <span class="hljs-string">&quot;Anh&quot;</span>: <span class="hljs-number">9</span>
+    },
+    <span class="hljs-string">&quot;HS02&quot;</span>: {
+        <span class="hljs-string">&quot;hoten&quot;</span>: <span class="hljs-string">&quot;Tran Chi&quot;</span>,
+        <span class="hljs-string">&quot;Toan&quot;</span>: <span class="hljs-number">7</span>,
+        <span class="hljs-string">&quot;Van&quot;</span>: <span class="hljs-number">8</span>,
+        <span class="hljs-string">&quot;Anh&quot;</span>: <span class="hljs-number">6</span>
+    },
+    <span class="hljs-string">&quot;HS03&quot;</span>: {
+        <span class="hljs-string">&quot;hoten&quot;</span>: <span class="hljs-string">&quot;Le Binh&quot;</span>,
+        <span class="hljs-string">&quot;Toan&quot;</span>: <span class="hljs-number">10</span>,
+        <span class="hljs-string">&quot;Van&quot;</span>: <span class="hljs-number">9</span>,
+        <span class="hljs-string">&quot;Anh&quot;</span>: <span class="hljs-number">10</span>
+    }
+}
+</div></code></pre>
+<p><strong>✓ Yêu cầu viết chương trình thực hiện các chức năng sau:</strong></p>
+<ul>
+<li>Hiển thị danh sách học sinh cùng điểm số của từng môn.</li>
+<li>Tính điểm trung bình của từng học sinh và hiển thị kết quả.</li>
+<li>Xếp loại học lực theo quy tắc:
+<ul>
+<li>Giỏi: Điểm trung bình từ 8.0 trở lên.</li>
+<li>Khá: Điểm trung bình từ 6.5 đến dưới 8.0.</li>
+<li>Trung bình: Điểm trung bình từ 5.0 đến dưới 6.5.</li>
+<li>Yếu: Điểm trung bình dưới 5.0.</li>
+</ul>
+</li>
+<li>Tìm học sinh có điểm trung bình cao nhất.</li>
+<li>Tìm học sinh có điểm cao nhất ở từng môn.</li>
+<li>Tính điểm trung bình của cả lớp theo từng môn.</li>
+<li>Cho phép nhập mã học sinh để cập nhật điểm của một môn học bất kỳ.</li>
+<li>Thống kê số lượng học sinh theo từng mức xếp loại.</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-string">&quot;&quot;&quot;
+@author: Ha Dong Hung
+@name: lab9_4
+&quot;&quot;&quot;</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Chuong trinh quan ly hoc sinh&quot;</span>)
+
+LOAI_GIOI = <span class="hljs-string">&quot;Gioi&quot;</span>
+LOAI_KHA = <span class="hljs-string">&quot;Kha&quot;</span>
+LOAI_TB = <span class="hljs-string">&quot;Trung binh&quot;</span>
+LOAI_YEU = <span class="hljs-string">&quot;Yeu&quot;</span>
+
+lophoc = {
+    <span class="hljs-string">&quot;HS01&quot;</span>: {
+        <span class="hljs-string">&quot;hoten&quot;</span>: <span class="hljs-string">&quot;Nguyen An&quot;</span>,
+        <span class="hljs-string">&quot;toan&quot;</span>: <span class="hljs-number">9</span>,
+        <span class="hljs-string">&quot;van&quot;</span>: <span class="hljs-number">8</span>,
+        <span class="hljs-string">&quot;anh&quot;</span>: <span class="hljs-number">9</span>
+    },
+
+    <span class="hljs-string">&quot;HS02&quot;</span>: {
+        <span class="hljs-string">&quot;hoten&quot;</span>: <span class="hljs-string">&quot;Tran Chi&quot;</span>,
+        <span class="hljs-string">&quot;toan&quot;</span>: <span class="hljs-number">7</span>,
+        <span class="hljs-string">&quot;van&quot;</span>: <span class="hljs-number">8</span>,
+        <span class="hljs-string">&quot;anh&quot;</span>: <span class="hljs-number">6</span>
+    },
+
+    <span class="hljs-string">&quot;HS03&quot;</span>: {
+        <span class="hljs-string">&quot;hoten&quot;</span>: <span class="hljs-string">&quot;Le Binh&quot;</span>,
+        <span class="hljs-string">&quot;toan&quot;</span>: <span class="hljs-number">10</span>,
+        <span class="hljs-string">&quot;van&quot;</span>: <span class="hljs-number">9</span>,
+        <span class="hljs-string">&quot;anh&quot;</span>: <span class="hljs-number">10</span>
+    },
+}
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\n** Hiển thị danh sách học sinh cùng điểm số của từng môn&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-string">&#x27;Ma hoc sinh&#x27;</span>:&lt;<span class="hljs-number">11</span>}</span>\t<span class="hljs-subst">{<span class="hljs-string">&#x27;Ho ten&#x27;</span>:&lt;<span class="hljs-number">20</span>}</span>\t<span class="hljs-subst">{<span class="hljs-string">&#x27;Toan&#x27;</span>:&lt;<span class="hljs-number">4</span>}</span>\t<span class="hljs-subst">{<span class="hljs-string">&#x27;Van&#x27;</span>:&lt;<span class="hljs-number">3</span>}</span>\t<span class="hljs-subst">{<span class="hljs-string">&#x27;Anh&#x27;</span>:&lt;<span class="hljs-number">3</span>}</span>&quot;</span>)
+<span class="hljs-keyword">for</span> mahs, thongtin <span class="hljs-keyword">in</span> lophoc.items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- <span class="hljs-subst">{mahs:&lt;<span class="hljs-number">9</span>}</span>\t<span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;hoten&#x27;</span>]:&lt;<span class="hljs-number">20</span>}</span>\t<span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;toan&#x27;</span>]:^<span class="hljs-number">4</span>}</span>\t<span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;van&#x27;</span>]:^<span class="hljs-number">3</span>}</span>\t<span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;anh&#x27;</span>]:^<span class="hljs-number">3</span>}</span>&quot;</span>)
+
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\n** Tinh diem trung binh tung hoc sinh va hien thi ket qua&quot;</span>)
+td_dtb = <span class="hljs-built_in">dict</span>()
+<span class="hljs-keyword">for</span> mahs, thongtin <span class="hljs-keyword">in</span> lophoc.items():
+    td_dtb[mahs] = <span class="hljs-built_in">round</span>((thongtin[<span class="hljs-string">&quot;toan&quot;</span>] + thongtin[<span class="hljs-string">&quot;van&quot;</span>] + thongtin[<span class="hljs-string">&quot;anh&quot;</span>]) / <span class="hljs-number">3</span>, <span class="hljs-number">1</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- <span class="hljs-subst">{mahs}</span>, <span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;hoten&#x27;</span>]}</span>, <span class="hljs-subst">{td_dtb[mahs]}</span>&quot;</span>)
+
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\n** Xep loai hoc luc&quot;</span>)
+td_xep_loai = <span class="hljs-built_in">dict</span>()
+
+<span class="hljs-keyword">for</span> mahs, dtb <span class="hljs-keyword">in</span> td_dtb.items():
+    <span class="hljs-keyword">if</span> dtb &gt;= <span class="hljs-number">8</span>:
+        td_xep_loai[mahs] = LOAI_GIOI
+    <span class="hljs-keyword">elif</span> dtb &gt;= <span class="hljs-number">6.5</span>:
+        td_xep_loai[mahs] = LOAI_KHA
+    <span class="hljs-keyword">elif</span> dtb &gt;= <span class="hljs-number">5</span>:
+        td_xep_loai[mahs] = LOAI_TB
+    <span class="hljs-keyword">else</span>:
+        td_xep_loai[mahs] = LOAI_YEU
+
+<span class="hljs-keyword">for</span> mahs, thongtin <span class="hljs-keyword">in</span> lophoc.items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- <span class="hljs-subst">{mahs}</span>, <span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;hoten&#x27;</span>]}</span>, <span class="hljs-subst">{td_xep_loai[mahs]}</span>&quot;</span>)
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\n** Hoc sinh co diem trung binh cao nhat&quot;</span>)
+ds_dtb = <span class="hljs-built_in">list</span>()
+<span class="hljs-keyword">for</span> dtb <span class="hljs-keyword">in</span> td_dtb.values():
+    ds_dtb.append(dtb)
+diem_cao_nhat = <span class="hljs-built_in">max</span>(ds_dtb)
+
+<span class="hljs-keyword">for</span> mahs, thongtin <span class="hljs-keyword">in</span> lophoc.items():
+    <span class="hljs-keyword">if</span> td_dtb[mahs] == diem_cao_nhat:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- <span class="hljs-subst">{mahs}</span>, <span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;hoten&#x27;</span>]}</span>, <span class="hljs-subst">{td_dtb[mahs]}</span>&quot;</span>)
+
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;\n** Tim hoc sinh cí diem cao nhat o tung mon&quot;</span>)
+ds_mon = [<span class="hljs-string">&quot;toan&quot;</span>, <span class="hljs-string">&quot;van&quot;</span>, <span class="hljs-string">&quot;anh&quot;</span>]
+
+<span class="hljs-keyword">for</span> mon <span class="hljs-keyword">in</span> ds_mon:
+    ds_diem = <span class="hljs-built_in">list</span>()
+    <span class="hljs-keyword">for</span> mahs, thongtin <span class="hljs-keyword">in</span> lophoc.items():
+        ds_diem.append(thongtin[mon])
+    diem_cao_nhat = <span class="hljs-built_in">max</span>(ds_diem)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\tDanh sach có diem mon <span class="hljs-subst">{mon}</span> cao nhat&quot;</span>)
+    <span class="hljs-keyword">for</span> mahs, thongtin <span class="hljs-keyword">in</span> lophoc.items():
+        <span class="hljs-keyword">if</span> thongtin[mon] == diem_cao_nhat:
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\t - <span class="hljs-subst">{mahs}</span>, <span class="hljs-subst">{thongtin[<span class="hljs-string">&#x27;hoten&#x27;</span>]}</span>, <span class="hljs-subst">{thongtin[mon]}</span>&quot;</span>)
+
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Tim diem trung binh ca lop theo tung mon&quot;</span>)
+<span class="hljs-keyword">for</span> mon <span class="hljs-keyword">in</span> ds_mon:
+    ds_diem = <span class="hljs-built_in">list</span>()
+    <span class="hljs-keyword">for</span> thongtin <span class="hljs-keyword">in</span> lophoc.values():
+        ds_diem.append(thongtin[mon])
+    dtb_mon = <span class="hljs-built_in">round</span>(<span class="hljs-built_in">sum</span>(ds_diem)/<span class="hljs-built_in">len</span>(ds_diem), <span class="hljs-number">1</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- <span class="hljs-subst">{mon}</span>: <span class="hljs-subst">{dtb}</span>&quot;</span>)
+
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Cho phep nhap ma hoc sinh de cap nhat diem cua mot mon hoc bat ky&quot;</span>)
+mahs = <span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;nhap ma hoc sinh can cap nhat: &quot;</span>).upper().strip()
+mon = <span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;Nhap ten mon hoc can cap nhat: &quot;</span>).lower().strip()
+<span class="hljs-keyword">if</span> mahs <span class="hljs-keyword">in</span> lophoc.keys() <span class="hljs-keyword">and</span> mon <span class="hljs-keyword">in</span> ds_mon:
+    diem = <span class="hljs-built_in">float</span>(<span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;Nhap diem: &quot;</span>))
+    lophoc[mahs][mon] = diem
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Da cap nhat <span class="hljs-subst">{mahs}</span>, <span class="hljs-subst">{lophoc[mahs][<span class="hljs-string">&quot;hoten&quot;</span>]}</span>, <span class="hljs-subst">{lophoc[mahs][mon]}</span>&quot;</span>)
+    <span class="hljs-comment"># Tinh lai dtb</span>
+    td_dtb[mahs] = <span class="hljs-built_in">round</span>((lophoc[mahs][<span class="hljs-string">&quot;toan&quot;</span>] + lophoc[mahs][<span class="hljs-string">&quot;van&quot;</span>] + lophoc[mahs][<span class="hljs-string">&quot;anh&quot;</span>]) / <span class="hljs-number">3</span>, <span class="hljs-number">1</span>)
+    <span class="hljs-comment"># Tinh lai xep loai</span>
+    <span class="hljs-keyword">if</span> td_dtb[mahs] &gt;= <span class="hljs-number">8.0</span>:
+        td_xep_loai[mahs] = LOAI_GIOI
+    <span class="hljs-keyword">elif</span> td_dtb[mahs] &gt;= <span class="hljs-number">6.5</span>:
+        td_xep_loai[mahs] = LOAI_KHA
+    <span class="hljs-keyword">elif</span> td_dtb[mahs] &gt;= <span class="hljs-number">5.0</span>:
+        td_xep_loai[mahs] = LOAI_TB
+    <span class="hljs-keyword">else</span>:
+        td_xep_loai[mahs] = LOAI_YEU
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Sai ma hoc sinh hoac ten mon hoc&quot;</span>)
+
+
+<span class="hljs-comment">#-----</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Thong ke so luong hoc sinh theo tung muc xep loai&quot;</span>)
+<span class="hljs-comment"># ds_loai = list(set(td_xep_loai.values()))</span>
+ds_loai = [LOAI_GIOI, LOAI_KHA, LOAI_TB, LOAI_YEU]
+ds_xep_loai = <span class="hljs-built_in">list</span>()
+<span class="hljs-keyword">for</span> loai <span class="hljs-keyword">in</span> td_xep_loai.values():
+    ds_xep_loai.append(loai)
+<span class="hljs-keyword">for</span> loai <span class="hljs-keyword">in</span> ds_loai:
+    so_luong = ds_xep_loai.count(loai)
+    ty_le = <span class="hljs-built_in">int</span>(<span class="hljs-built_in">round</span>(so_luong*<span class="hljs-number">100</span>/<span class="hljs-built_in">len</span>(ds_xep_loai),<span class="hljs-number">0</span>))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- Loai <span class="hljs-subst">{loai}</span>: <span class="hljs-subst">{so_luong}</span> hoc sinh, ty le <span class="hljs-subst">{ty_le}</span>%&quot;</span>)
+</div></code></pre>
+
+</body>
+</html>
