@@ -22,4 +22,4 @@
       https://orcid.org/0009-0005-3181-3711
 </a>
     <br>
-<img src="./orcid.png" style="width: 150px;">
+<img src="./orcid.png" style="width: 100px;">
