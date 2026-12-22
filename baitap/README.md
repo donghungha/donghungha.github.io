@@ -20,5 +20,6 @@
         style="width: 1em; margin-inline-start: 0.5em"
         alt="ORCID iD icon"/>
       https://orcid.org/0009-0005-3181-3711
-    </a>
+</a>
+    <br>
 <img src="./orcid.png" style="width: 150px;">
