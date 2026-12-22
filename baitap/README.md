@@ -21,4 +21,4 @@
         alt="ORCID iD icon"/>
       https://orcid.org/0009-0005-3181-3711
     </a>
-<img src="./orcid.png">
+<img src="./orcid.png" style="width: 150px;">
