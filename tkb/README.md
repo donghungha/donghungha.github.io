@@ -1,3 +1,9 @@
+<style>
+  .markdown-body > h1:first-child {
+    display: none;
+  }
+</style>
+
 # THỜI KHÓA BIỂU HK 26x
 
 | Ca / Khung giờ | Thứ 2 | Thứ 3 | Thứ 4 | Thứ 5 | Thứ 6 | Thứ 7 | Chủ Nhật |
