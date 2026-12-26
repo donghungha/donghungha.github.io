@@ -1,3 +1,10 @@
+<!-- Khối này để không hiện tên repo -->
+<style>
+  .markdown-body > h1:first-child {
+    display: none;
+  }
+</style>
+<!-- Hết khối để không hiện tên repo -->
 <!-- Không thay đổi, để hiện orcid-->
 <a 
     id="cy-effective-orcid-url"
